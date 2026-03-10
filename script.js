@@ -4,7 +4,7 @@ formulario.addEventListener('submit',async(evento)=>{
 evento.preventDefault();
 const cep = document.getElementById('cep').value.replace(/\D/g, '');
 if (cep.length !== 8) {
-   alert('Por favor, insira um CEP válido com 8 dígitos.');
+   alert('Por favor, insira um CEP válido com oito dígitos.');
 return; }
 resultado.innerHTML = 'Carregando...';
 try {
@@ -17,10 +17,14 @@ resultado.innerHTML = 'CEP não encontrado. Verifique o número e tente novament
     "Bairro: " + dados.bairro + "<br>" +
     "Cidade: " + dados.localidade + "<br>" +
     "Estado: " + dados.uf;
+    const dadosGeo = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cidade)}&count=1&language=pt&format=json&countrycode=BR`);
+    const dadosGeoJson = await dadosGeo.json();
+    console.log(dadosGeoJson);
+    //https::geocoding-api.open-meteo.com/v1/search?name=Rio+do+sul&count=1&lenguage=pt&format=json&countrycode=BR
 
 }
 
 }catch (erro) {
     resultado.innerHTML = 'Erro ao buscar o CEP. Tente novamente mais tarde.';
 }
-});
+});   

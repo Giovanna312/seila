@@ -20,8 +20,14 @@ resultado.innerHTML = 'CEP não encontrado. Verifique o número e tente novament
     const dadosGeo = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cidade)}&count=1&language=pt&format=json&countrycode=BR`);
     const dadosGeoJson = await dadosGeo.json();
     console.log(dadosGeoJson);
+    if(dadosGeoJson.results && dadosGeoJson.results.length > 0) {
+        const {lagitude, longitude} = dadosGeoJson.results[0];
+       console.log(latitude);
+       console.log(longitudr);
+    }else {
+        console.log('Nenhum resultado de geocodificação encontrado para a cidade.');
+    }
     //https::geocoding-api.open-meteo.com/v1/search?name=Rio+do+sul&count=1&lenguage=pt&format=json&countrycode=BR
-
 }
 
 }catch (erro) {
